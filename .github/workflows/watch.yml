@@ -1,0 +1,25 @@
+name: watch
+on:
+  schedule:
+    - cron: "*/5 * * * *"  # GitHub 최소 간격. 실제로는 종종 몇 분씩 밀림
+  workflow_dispatch:
+concurrency: watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: seen.json
+          key: seen-${{ github.run_id }}
+          restore-keys: seen-
+      - run: python3 watch.py --once
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      - uses: actions/cache/save@v6
+        if: always()
+        with:
+          path: seen.json
+          key: seen-${{ github.run_id }}
