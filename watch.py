@@ -110,7 +110,8 @@ def main(once=False):
                 label = f"{t:%a %m/%d %I:%M%p} {fmt}"
                 print(f"{dt.datetime.now(PST):%H:%M:%S}  {label:28} {' / '.join(' '.join(r) for r in runs) or '-'}")
                 if new:
-                    notify(f"Doomsday {label}", "Good seats: " + " / ".join(" ".join(r) for r in runs), url)
+                    notify(f"Doomsday {label}", "Good seats: " + " / ".join(" ".join(r) for r in runs)
+                           + f"\nChecked {dt.datetime.now(PST):%m/%d %I:%M:%S %p} PST", url)
                 time.sleep(1)
         except Exception as e:
             print("error:", e)
